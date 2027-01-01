@@ -1,0 +1,71 @@
+# ==============================================================================
+# SoulLinkChaos Configuration (Paper 1.21+)
+# ==============================================================================
+
+squads:
+  # Default number of players per linked squad when running /soullink start
+  default-size: 2
+  # How leftover players are handled when online count isn't evenly divisible:
+  #   ADD_TO_EXISTING - Distributes leftovers into existing squads (e.g. a trio in a duos game)
+  #   SMALLER_SQUAD   - Places leftovers into one smaller squad together
+  #   SOLO            - Leaves leftovers unlinked as solo players
+  overflow-strategy: ADD_TO_EXISTING
+  # Game modes excluded from auto-pairing (SURVIVAL, ADVENTURE, CREATIVE, SPECTATOR)
+  excluded-gamemodes:
+    - SPECTATOR
+    - CREATIVE
+  # Automatically assign players who join mid-event to the smallest squad
+  auto-assign-late-joiners: true
+  # Assign scoreboard colors to squads so teammates can easily spot each other
+  colored-teams: true
+  # Disable friendly fire between linked teammates (recommended!)
+  disable-friendly-fire: true
+
+sync:
+  # Share incoming damage across all squadmates
+  health: true
+  # Share healing (regeneration, golden apples, potions) across all squadmates
+  healing: true
+  # Share golden absorption hearts
+  absorption: true
+  # Share hunger and saturation levels
+  hunger: true
+  # Share potion effects across squadmates (can also be toggled live as a Chaos Twist)
+  potions: false
+  # Play hurt animation & sound on teammates when linked damage occurs
+  teammate-hurt-effect: true
+  # Broadcast a dramatic message when one player's death kills their whole squad
+  broadcast-squad-death: true
+  # Notify teammates in chat/actionbar when someone causes squad damage
+  blame-damage-source: true
+
+chaos:
+  # Automatically reshuffle squads on a timer during an active event
+  shuffle:
+    enabled: true
+    # Seconds between automatic shuffles (default: 300 = 5 minutes)
+    interval-seconds: 300
+    # Countdown warning in seconds before shuffle executes
+    warning-seconds: 10
+    # Equalize each newly formed squad's health to the average of its members
+    equalize-health-on-shuffle: true
+
+  # Distance Tether twist: teammates must stay within max-distance blocks of at least one squadmate
+  tether:
+    enabled: false
+    max-distance: 60.0
+    # Damage applied every 2 seconds when out of tether range
+    damage-per-tick: 1.0
+    # Show redstone particle beam / warning when getting close to the limit
+    warning-ratio: 0.75
+
+  # Random Chaos Twist rotator: cycles a surprise modifier every round
+  random-twists:
+    enabled: false
+    interval-seconds: 180
+
+hud:
+  # Show a live BossBar with event status and next shuffle timer
+  bossbar: true
+  # Show squadmate names and shared health on the ActionBar
+  actionbar: true

@@ -1,0 +1,25 @@
+name: SoulLinkChaos
+version: '${project.version}'
+main: com.soullink.chaos.SoulLinkChaosPlugin
+api-version: '1.21'
+description: Shared Health / Soul-Link Chaos event plugin that links players into shared-fate squads with optional chaos twists.
+authors:
+  - SoulLinkChaos
+
+commands:
+  soullink:
+    description: Manage Soul-Link Chaos events, squads, and chaos twists.
+    usage: /<command> <start|stop|shuffle|link|unlink|list|info|twist|reload>
+    aliases: [sl, soul]
+    permission: soullink.use
+
+permissions:
+  soullink.use:
+    description: Allows viewing squad info and list.
+    default: true
+  soullink.admin:
+    description: Allows starting, stopping, shuffling, linking, and configuring Soul-Link Chaos events.
+    default: op
+  soullink.bypass:
+    description: Excludes a player from automatic squad pairing when starting or shuffling an event.
+    default: false
